@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NeuroLearn — A personalized learning ecosystem tailored for every cognitive profile. Supporting ADHD, Dyslexia, and diverse learning needs.">
+    <title>NeuroLearn — Personalized Learning Ecosystem</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Mermaid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-brand" id="navBrand">
+            <div class="brand-icon">🧠</div>
+            <span class="brand-text">NeuroLearn</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" class="nav-link active" data-page="landing" id="navLanding">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </a>
+            <a href="#" class="nav-link" data-page="scanner" id="navScanner">
+                <span class="nav-icon">🏥</span>
+                <span class="nav-label">Medical Scanner</span>
+            </a>
+            <a href="#" class="nav-link" data-page="transformer" id="navTransformer">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Lesson Lab</span>
+            </a>
+            <a href="#" class="nav-link" data-page="focus" id="navFocus">
+                <span class="nav-icon">⏱️</span>
+                <span class="nav-label">Focus Mode</span>
+            </a>
+            <a href="#" class="nav-link" data-page="dyslexia" id="navDyslexia">
+                <span class="nav-icon">📖</span>
+                <span class="nav-label">Dyslexia Aid</span>
+            </a>
+            <a href="#" class="nav-link" data-page="companion" id="navCompanion">
+                <span class="nav-icon">🤖</span>
+                <span class="nav-label">Study Buddy</span>
+            </a>
+            <a href="#" class="nav-link" data-page="dashboard" id="navDashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ===================== LANDING PAGE ===================== -->
+    <section class="page active" id="pageLanding">
+        <div class="hero">
+            <div class="hero-particles" id="heroParticles"></div>
+            <div class="hero-content">
+                <div class="hero-badge">✨ AI-Powered Inclusive Education</div>
+                <h1 class="hero-title">
+                    Learning, <span class="gradient-text">Reimagined</span><br>
+                    For Every Mind
+                </h1>
+                <p class="hero-subtitle">
+                    NeuroLearn adapts to your unique cognitive profile — whether you have ADHD, dyslexia, 
+                    or simply learn differently. Experience education that truly fits you.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-glow" id="heroGetStarted">
+                        Get Started Free
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    <button class="btn btn-ghost" id="heroLearnMore">
+                        <span class="btn-play">▶</span>
+                        See How It Works
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="6">0</span>
+                        <span class="stat-label">AI Modules</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="12">0</span>
+                        <span class="stat-label">Learning Styles</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="100">0</span>
+                        <span class="stat-label">% Accessible</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="brain-visualization" id="brainViz">
+                    <div class="brain-ring ring-1"></div>
+                    <div class="brain-ring ring-2"></div>
+                    <div class="brain-ring ring-3"></div>
+                    <div class="brain-core">🧠</div>
+                    <div class="brain-node node-1" data-label="ADHD">⚡</div>
+                    <div class="brain-node node-2" data-label="Dyslexia">📖</div>
+                    <div class="brain-node node-3" data-label="Visual">👁️</div>
+                    <div class="brain-node node-4" data-label="Auditory">🎧</div>
+                    <div class="brain-node node-5" data-label="Kinesthetic">🤲</div>
+                    <div class="brain-node node-6" data-label="Analytical">🔬</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="features-section" id="featuresSection">
+            <h2 class="section-title">Six Modules. <span class="gradient-text">One Mission.</span></h2>
+            <p class="section-subtitle">Every module is designed to remove barriers and unlock your full potential</p>
+            <div class="features-grid">
+                <div class="feature-card" data-page="scanner" id="featureScanner">
+                    <div class="feature-icon">🏥</div>
+                    <h3>Medical AI Scanner</h3>
+                    <p>Upload assessment documents and let AI extract your cognitive profile automatically</p>
+                    <div class="feature-tag">OCR + NLP</div>
+                </div>
+                <div class="feature-card" data-page="transformer" id="featureTransformer">
+                    <div class="feature-icon">📚</div>
+                    <h3>Lesson Transformer</h3>
+                    <p>Convert any text into personalized micro-lessons with diagrams and audio</p>
+                    <div class="feature-tag">Adaptive</div>
+                </div>
+                <div class="feature-card" data-page="focus" id="featureFocus">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>ADHD Focus Mode</h3>
+                    <p>Structured focus sessions with distraction blocking and gamified progress</p>
+                    <div class="feature-tag">Focus</div>
+                </div>
+                <div class="feature-card" data-page="dyslexia" id="featureDyslexia">
+                    <div class="feature-icon">📖</div>
+                    <h3>Dyslexia Support</h3>
+                    <p>OpenDyslexic fonts, reading rulers, color overlays, and text-to-speech</p>
+                    <div class="feature-tag">Accessibility</div>
+                </div>
+                <div class="feature-card" data-page="companion" id="featureCompanion">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Study Companion</h3>
+                    <p>Your personal tutor that explains complex topics in the way you understand best</p>
+                    <div class="feature-tag">AI Chat</div>
+                </div>
+                <div class="feature-card" data-page="dashboard" id="featureDashboard">
+                    <div class="feature-icon">📊</div>
+                    <h3>Teacher Dashboard</h3>
+                    <p>Track engagement, learning styles, and student progress in real-time</p>
+                    <div class="feature-tag">Analytics</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MEDICAL SCANNER PAGE ===================== -->
+    <section class="page" id="pageScanner">
+        <div class="page-header">
+            <div class="page-header-icon">🏥</div>
+            <div>
+                <h1>Medical AI Scanner</h1>
+                <p>Upload assessment documents to extract your cognitive profile</p>
+            </div>
+        </div>
+        
+        <div class="scanner-layout">
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-content">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drop your document here</h3>
+                    <p>Supports PDF, JPG, PNG — Assessment reports, IEPs, or diagnostic documents</p>
+                    <button class="btn btn-primary" id="uploadBtn">Choose File</button>
+                    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" hidden>
+                    <button class="btn btn-ghost" id="useSampleBtn" style="margin-top: 10px;">Use Sample Report</button>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="progress-bg"/>
+                            <circle cx="50" cy="50" r="45" class="progress-bar" id="progressBar"/>
+                        </svg>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                    <p id="progressLabel">Analyzing document...</p>
+                </div>
+            </div>
+
+            <div class="scan-results" id="scanResults" style="display: none;">
+                <h2>📋 Cognitive Profile Extracted</h2>
+                <div class="privacy-badge">
+                    <span>🔒</span> All processing done locally — no data leaves your browser
+                </div>
+                <div class="profile-grid" id="profileGrid">
+                    <!-- Filled by JS -->
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-primary" id="applyProfileBtn">Apply Profile to All Modules</button>
+                    <button class="btn btn-ghost" id="editProfileBtn">Edit Manually</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== LESSON TRANSFORMER PAGE ===================== -->
+    <section class="page" id="pageTransformer">
+        <div class="page-header">
+            <div class="page-header-icon">📚</div>
+            <div>
+                <h1>Adaptive Lesson Transformer</h1>
+                <p>Paste any text and watch it transform into your ideal learning format</p>
+            </div>
+        </div>
+
+        <div class="transformer-layout">
+            <div class="transformer-input">
+                <div class="input-header">
+                    <h3>📝 Input Text</h3>
+                    <div class="sample-topics">
+                        <button class="topic-btn active" data-topic="newton" id="topicNewton">Newton's Laws</button>
+                        <button class="topic-btn" data-topic="photosynthesis" id="topicPhoto">Photosynthesis</button>
+                        <button class="topic-btn" data-topic="history" id="topicHistory">World War II</button>
+                    </div>
+                </div>
+                <textarea id="lessonInput" placeholder="Paste your lesson text here..." rows="8"></textarea>
+                
+                <div class="transform-modes">
+                    <h4>🎯 Learning Mode</h4>
+                    <div class="mode-selector">
+                        <button class="mode-btn active" data-mode="visual" id="modeVisual">
+                            <span class="mode-icon">👁️</span>
+                            <span>Visual</span>
+                        </button>
+                        <button class="mode-btn" data-mode="auditory" id="modeAuditory">
+                            <span class="mode-icon">🎧</span>
+                            <span>Auditory</span>
+                        </button>
+                        <button class="mode-btn" data-mode="kinesthetic" id="modeKinesthetic">
+                            <span class="mode-icon">🤲</span>
+                            <span>Interactive</span>
+                        </button>
+                        <button class="mode-btn" data-mode="simplified" id="modeSimplified">
+                            <span class="mode-icon">💡</span>
+                            <span>Simplified</span>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-glow btn-full" id="transformBtn">
+                    ✨ Transform Lesson
+                </button>
+            </div>
+
+            <div class="transformer-output" id="transformerOutput">
+                <div class="output-placeholder">
+                    <div class="output-icon">🪄</div>
+                    <p>Your transformed lesson will appear here</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOCUS MODE PAGE ===================== -->
+    <section class="page" id="pageFocus">
+        <div class="focus-environment" id="focusEnvironment">
+            <div class="focus-header">
+                <h1>⏱️ ADHD Focus Mode</h1>
+                <p>Structured focus sessions designed for your brain</p>
+            </div>
+
+            <div class="focus-layout">
+                <div class="focus-timer-section">
+                    <div class="timer-ring" id="timerRing">
+                        <svg viewBox="0 0 200 200" id="timerSvg">
+                            <circle cx="100" cy="100" r="90" class="timer-bg"/>
+                            <circle cx="100" cy="100" r="90" class="timer-progress" id="timerProgress"/>
+                        </svg>
+                        <div class="timer-display">
+                            <span class="timer-time" id="timerTime">25:00</span>
+                            <span class="timer-label" id="timerLabel">Focus Time</span>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-ghost" id="timerDecrease">−5</button>
+                        <button class="btn btn-primary btn-glow" id="timerStart">▶ Start Focus</button>
+                        <button class="btn btn-ghost" id="timerIncrease">+5</button>
+                    </div>
+                    <div class="session-types">
+                        <button class="session-btn active" data-minutes="25" id="session25">25 min</button>
+                        <button class="session-btn" data-minutes="15" id="session15">15 min</button>
+                        <button class="session-btn" data-minutes="10" id="session10">10 min</button>
+                        <button class="session-btn" data-minutes="5" id="session5">5 min</button>
+                    </div>
+                </div>
+
+                <div class="focus-sidebar">
+                    <div class="task-section">
+                        <h3>📋 Task Chunks</h3>
+                        <p class="task-hint">Break your work into small, achievable chunks</p>
+                        <div class="task-input-group">
+                            <input type="text" id="taskInput" placeholder="Add a task chunk..." class="task-input">
+                            <button class="btn btn-primary" id="addTaskBtn">+</button>
+                        </div>
+                        <div class="task-list" id="taskList">
+                            <div class="task-item">
+                                <input type="checkbox" id="task1">
+                                <label for="task1">Read introduction paragraph</label>
+                            </div>
+                            <div class="task-item">
+                                <input type="checkbox" id="task2">
+                                <label for="task2">Take notes on key concepts</label>
+                            </div>
+                            <div class="task-item">
+                                <input type="checkbox" id="task3">
+                                <label for="task3">Complete practice problems 1-5</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ambient-section">
+                        <h3>🎵 Ambient Sounds</h3>
+                        <div class="ambient-grid">
+                            <button class="ambient-btn" data-sound="rain" id="soundRain">🌧️ Rain</button>
+                            <button class="ambient-btn" data-sound="forest" id="soundForest">🌲 Forest</button>
+                            <button class="ambient-btn" data-sound="cafe" id="soundCafe">☕ Café</button>
+                            <button class="ambient-btn" data-sound="waves" id="soundWaves">🌊 Waves</button>
+                        </div>
+                    </div>
+
+                    <div class="streak-section">
+                        <h3>🔥 Focus Streak</h3>
+                        <div class="streak-display">
+                            <span class="streak-number" id="streakCount">3</span>
+                            <span class="streak-label">sessions today</span>
+                        </div>
+                        <div class="streak-bar">
+                            <div class="streak-fill" id="streakFill" style="width: 60%"></div>
+                        </div>
+                        <p class="streak-goal">2 more to reach daily goal!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== DYSLEXIA SUPPORT PAGE ===================== -->
+    <section class="page" id="pageDyslexia">
+        <div class="page-header">
+            <div class="page-header-icon">📖</div>
+            <div>
+                <h1>Dyslexia Support Center</h1>
+                <p>Customize text rendering for maximum readability</p>
+            </div>
+        </div>
+
+        <div class="dyslexia-layout">
+            <div class="dyslexia-controls">
+                <div class="control-group">
+                    <h3>🔤 Font Selection</h3>
+                    <div class="font-options">
+                        <button class="font-btn active" data-font="opendyslexic" id="fontOpenDyslexic">OpenDyslexic</button>
+                        <button class="font-btn" data-font="lexie" id="fontLexie">Lexie Readable</button>
+                        <button class="font-btn" data-font="inter" id="fontInter">Inter</button>
+                        <button class="font-btn" data-font="comic" id="fontComic">Comic Neue</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>📏 Text Settings</h3>
+                    <div class="slider-control">
+                        <label>Font Size: <span id="fontSizeVal">18px</span></label>
+                        <input type="range" id="fontSizeSlider" min="14" max="32" value="18">
+                    </div>
+                    <div class="slider-control">
+                        <label>Line Height: <span id="lineHeightVal">2.0</span></label>
+                        <input type="range" id="lineHeightSlider" min="1.5" max="3.0" step="0.1" value="2.0">
+                    </div>
+                    <div class="slider-control">
+                        <label>Letter Spacing: <span id="letterSpacingVal">1px</span></label>
+                        <input type="range" id="letterSpacingSlider" min="0" max="5" step="0.5" value="1">
+                    </div>
+                    <div class="slider-control">
+                        <label>Word Spacing: <span id="wordSpacingVal">3px</span></label>
+                        <input type="range" id="wordSpacingSlider" min="0" max="10" step="1" value="3">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>🎨 Color Overlay</h3>
+                    <div class="overlay-options">
+                        <button class="overlay-btn active" data-overlay="none" id="overlayNone">None</button>
+                        <button class="overlay-btn" data-overlay="cream" id="overlayCream" style="background: #fdf6e3;">Cream</button>
+                        <button class="overlay-btn" data-overlay="blue" id="overlayBlue" style="background: #d4e8ff;">Blue</button>
+                        <button class="overlay-btn" data-overlay="green" id="overlayGreen" style="background: #d4f5d4;">Green</button>
+                        <button class="overlay-btn" data-overlay="pink" id="overlayPink" style="background: #ffd4e8;">Pink</button>
+                        <button class="overlay-btn" data-overlay="yellow" id="overlayYellow" style="background: #fff9d4;">Yellow</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>📐 Reading Aids</h3>
+                    <div class="toggle-controls">
+                        <label class="toggle">
+                            <input type="checkbox" id="toggleRuler">
+                            <span class="toggle-slider"></span>
+                            Reading Ruler
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="toggleSyllables">
+                            <span class="toggle-slider"></span>
+                            Syllable Highlighting
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="toggleTTS">
+                            <span class="toggle-slider"></span>
+                            Text-to-Speech
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-glow btn-full" id="speakTextBtn">
+                    🔊 Read Aloud
+                </button>
+            </div>
+
+            <div class="dyslexia-preview" id="dyslexiaPreview">
+                <div class="reading-ruler" id="readingRuler" style="display: none;"></div>
+                <h2>The Solar System</h2>
+                <p>Our solar system is a vast and fascinating place. It consists of the Sun, eight planets, dwarf planets, moons, asteroids, comets, and other celestial objects.</p>
+                <p>The eight planets in order from the Sun are: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. Each planet has unique characteristics that make it special.</p>
+                <p>Earth is the third planet from the Sun and the only known planet to support life. It has liquid water on its surface, an atmosphere rich in oxygen, and a magnetic field that protects it from harmful solar radiation.</p>
+                <p>Jupiter is the largest planet in our solar system. It is so large that all the other planets could fit inside it. Jupiter has a famous Great Red Spot, which is actually a giant storm that has been raging for hundreds of years.</p>
+                <p>Saturn is known for its beautiful ring system. These rings are made up of ice particles, rocky debris, and dust. Saturn is also the least dense planet — it would actually float if you could find a bathtub big enough!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== AI STUDY COMPANION PAGE ===================== -->
+    <section class="page" id="pageCompanion">
+        <div class="companion-layout">
+            <div class="companion-sidebar">
+                <div class="companion-avatar">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-emoji">🤖</div>
+                    <h3>Study Buddy</h3>
+                    <p class="avatar-status">● Online</p>
+                </div>
+
+                <div class="quick-topics">
+                    <h4>Quick Topics</h4>
+                    <button class="quick-topic-btn" data-topic="Explain Newton's Laws of Motion simply" id="quickNewton">⚡ Newton's Laws</button>
+                    <button class="quick-topic-btn" data-topic="What is photosynthesis? Explain like I'm 10" id="quickPhoto">🌱 Photosynthesis</button>
+                    <button class="quick-topic-btn" data-topic="Explain the water cycle step by step" id="quickWater">💧 Water Cycle</button>
+                    <button class="quick-topic-btn" data-topic="What are fractions? Use pizza examples" id="quickMath">🍕 Fractions</button>
+                    <button class="quick-topic-btn" data-topic="Explain DNA and genetics simply" id="quickDNA">🧬 DNA & Genetics</button>
+                </div>
+
+                <div class="companion-settings">
+                    <h4>Explanation Style</h4>
+                    <select id="explanationStyle" class="style-select">
+                        <option value="simple">Simple & Clear</option>
+                        <option value="analogies">With Analogies</option>
+                        <option value="step-by-step">Step by Step</option>
+                        <option value="story">As a Story</option>
+                        <option value="quiz">Quiz Mode</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message bot">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hey there! 👋 I'm your Study Buddy. I can help you understand any topic — just ask me anything!</p>
+                            <p>I'll explain things in a way that works for your learning style. Try clicking one of the quick topics on the left, or ask me anything!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <textarea id="chatInput" placeholder="Ask me anything... (e.g., 'Explain gravity like I'm 5')" rows="1"></textarea>
+                        <button class="btn btn-primary chat-send" id="chatSendBtn">
+                            <span>➤</span>
+                        </button>
+                    </div>
+                    <div class="chat-hints">
+                        <span>💡 Try: "Explain quantum physics using a basketball analogy"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TEACHER DASHBOARD PAGE ===================== -->
+    <section class="page" id="pageDashboard">
+        <div class="page-header">
+            <div class="page-header-icon">📊</div>
+            <div>
+                <h1>Teacher Dashboard</h1>
+                <p>Monitor student engagement, learning styles, and progress</p>
+            </div>
+        </div>
+
+        <div class="dashboard-layout">
+            <div class="dashboard-stats">
+                <div class="dash-stat-card" id="dashStudents">
+                    <div class="dash-stat-icon">👥</div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number">24</span>
+                        <span class="dash-stat-label">Active Students</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card" id="dashSessions">
+                    <div class="dash-stat-icon">⏱️</div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number">156</span>
+                        <span class="dash-stat-label">Focus Sessions</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card" id="dashEngagement">
+                    <div class="dash-stat-icon">📈</div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number">87%</span>
+                        <span class="dash-stat-label">Avg. Engagement</span>
+                    </div>
+                </div>
+                <div class="dash-stat-card" id="dashProfiles">
+                    <div class="dash-stat-icon">🧠</div>
+                    <div class="dash-stat-info">
+                        <span class="dash-stat-number">18</span>
+                        <span class="dash-stat-label">Profiles Created</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-charts">
+                <div class="chart-card" id="chartLearningStyles">
+                    <h3>Learning Style Distribution</h3>
+                    <canvas id="learningStyleChart"></canvas>
+                </div>
+                <div class="chart-card" id="chartEngagement">
+                    <h3>Weekly Engagement</h3>
+                    <canvas id="engagementChart"></canvas>
+                </div>
+            </div>
+
+            <div class="student-table-section">
+                <div class="table-header">
+                    <h3>Student Overview</h3>
+                    <input type="text" id="studentSearch" placeholder="🔍 Search students..." class="search-input">
+                </div>
+                <div class="table-wrapper">
+                    <table class="student-table" id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Cognitive Profile</th>
+                                <th>Learning Style</th>
+                                <th>Focus Score</th>
+                                <th>Engagement</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
